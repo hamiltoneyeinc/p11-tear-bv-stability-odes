@@ -1,0 +1,157 @@
+{
+  "project": "p11-tear-bv-stability-odes",
+  "all_passed": true,
+  "passed_count": 20,
+  "total_count": 20,
+  "checks": {
+    "formalgen_static_accepted": {
+      "observed": true,
+      "expected": {
+        "must_be": true
+      },
+      "passed": true
+    },
+    "formalgen_dyn_accepted": {
+      "observed": true,
+      "expected": {
+        "must_be": true
+      },
+      "passed": true
+    },
+    "lean_standard_axioms_only": {
+      "observed": true,
+      "expected": {
+        "must_be": true
+      },
+      "passed": true
+    },
+    "pde_mass_conservation_max_err": {
+      "observed": 2.420094135012287e-16,
+      "expected": {
+        "max_err": 1e-12
+      },
+      "passed": true
+    },
+    "pde_zero_sigma_ablation_max_err": {
+      "observed": 5.929230630780102e-15,
+      "expected": {
+        "max_err": 1e-12
+      },
+      "passed": true
+    },
+    "pde_3grid_spatial_gci_fine_pct": {
+      "observed": 0.037555920459106364,
+      "expected": {
+        "max_pct": 0.5
+      },
+      "passed": true
+    },
+    "pde_3grid_spatial_monotone_and_order": {
+      "observed": 2.0029616674351,
+      "expected": {
+        "min_p": 1.5
+      },
+      "passed": true
+    },
+    "parseval_max_rel_err": {
+      "observed": 4.247397985178867e-16,
+      "expected": {
+        "max_err": 1e-12
+      },
+      "passed": true
+    },
+    "wave_optics_nyquist_safe": {
+      "observed": 0.05553390760908054,
+      "expected": {
+        "max_cycles_per_cell": 0.5
+      },
+      "passed": true
+    },
+    "wave_optics_3grid_gci_fine_pct": {
+      "observed": 0.23791129710697298,
+      "expected": {
+        "max_pct": 0.5
+      },
+      "passed": true
+    },
+    "wave_optics_tear_phase_disable_ratio": {
+      "observed": 4.263338760570796,
+      "expected": {
+        "min_ratio": 1.5
+      },
+      "passed": true
+    },
+    "narrow_defect_capillary_shielding_ratio": {
+      "observed": 2.611548570666769,
+      "expected": {
+        "min_ratio": 2.5
+      },
+      "passed": true
+    },
+    "wide_defect_near_flat_film_ratio_max": {
+      "observed": 1.0039029393615344,
+      "expected": {
+        "max_ratio": 1.15
+      },
+      "passed": true
+    },
+    "capillary_width_tbut_strictly_decreasing": {
+      "observed": true,
+      "expected": {
+        "must_be": true
+      },
+      "passed": true
+    },
+    "humidity_tbut_strictly_increasing": {
+      "observed": true,
+      "expected": {
+        "must_be": true
+      },
+      "passed": true
+    },
+    "pre_breakup_strehl_half_time_fraction_max": {
+      "observed": 0.25659624417278776,
+      "expected": {
+        "max_frac": 0.65
+      },
+      "passed": true
+    },
+    "pre_breakup_mtf15_anisotropy_ratio_min": {
+      "observed": 19.82834814418789,
+      "expected": {
+        "min_ratio": 1.5
+      },
+      "passed": true
+    },
+    "pre_breakup_equiv_cylinder_drift_min_D": {
+      "observed": 0.3147585905970522,
+      "expected": {
+        "min_D": 0.25
+      },
+      "passed": true
+    },
+    "all_gci_triplets_strictly_monotone_positive": {
+      "observed": {
+        "pde_hmin5_valid": true,
+        "pde_hmin5_p": 2.0029616674351,
+        "pde_tbut_valid": true,
+        "pde_tbut_p": 2.005643626949748,
+        "wave_strehl_valid": true,
+        "wave_strehl_p": 1.499138424429438,
+        "wave_mtf15x_valid": true,
+        "wave_mtf15x_p": 0.6098982178346745
+      },
+      "expected": {
+        "all_valid_and_positive_p": true
+      },
+      "passed": true
+    },
+    "full_4x3_matrix_coverage_complete": {
+      "observed": 12,
+      "expected": {
+        "required_pairs": 12
+      },
+      "passed": true
+    }
+  }
+}

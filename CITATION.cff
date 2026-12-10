@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you cite this work, please cite the Inter-Blink Tear Film Breakup and Wavefront-Collapse Law paper and reproducible FormalGen/Lean/JAX kit."
+title: "Capillary Shielding and Optical Degradation Before a Model Tear-Film Breakup Threshold"
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    email: christopherhamiltonresearch@gmail.com
+version: 1.0.0
+date-released: 2026-12-09
+license: Apache-2.0

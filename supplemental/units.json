@@ -1,0 +1,14 @@
+{
+  "schema": "optoformal.units.v1",
+  "note": "Authoring aliases and exact SI conversion factors; upstream vendor/FormalGen/formalgen/units.json stays unmodified.",
+  "aliases": {
+    "D": { "si_unit": "1/m", "scale": 1.0, "description": "Diopter (inverse meter)" },
+    "mmHg": { "si_unit": "Pa", "scale": 133.322387415, "description": "Millimeter of mercury (conventional NIST/ISO factor)" },
+    "mN": { "si_unit": "N", "scale": 0.001, "description": "Millinewton" },
+    "um": { "si_unit": "m", "scale": 1e-6, "description": "Micrometer" },
+    "nm": { "si_unit": "m", "scale": 1e-9, "description": "Nanometer" },
+    "prism_D": { "si_unit": "1", "scale": 0.01, "description": "Prism diopter (1 cm/m = 0.01 dimensionless tangent)" },
+    "barrer_Dk": { "si_unit": "m**2/(s*Pa)", "scale": 7.500615758456563e-18, "description": "1e-11 (cm^2/s)(mL O2 / (mL*mmHg)) = 1e-15 m^2/(s*mmHg) / 133.322387415 Pa/mmHg" },
+    "Dk_t_unit": { "si_unit": "m/(s*Pa)", "scale": 7.500615758456563e-14, "description": "1e-9 (cm/s)(mL O2 / (mL*mmHg)) = 1e-11 m/(s*mmHg) / 133.322387415 Pa/mmHg" }
+  }
+}

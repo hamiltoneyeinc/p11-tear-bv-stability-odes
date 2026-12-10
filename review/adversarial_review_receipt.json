@@ -1,0 +1,42 @@
+{
+  "project": "P11",
+  "reviewer_family": "codex",
+  "audit_command": "CODEX_NO_CONTEXT=1 codex-audit.sh --effort high",
+  "initial_verdict": "BLOCKED",
+  "verdict": "APPROVED",
+  "second_review_loop": false,
+  "blocking_findings_closed": [
+    {
+      "id": "B1",
+      "summary": "Mass-conservation check skipped clamped post-breakup steps (t = 7-8 s) that were still recorded in the dry optical time course.",
+      "resolution": "Updated solve_lubrication_pde to terminate immediately on clinical breakup crossing (h_min <= 0.50 um) with assert h_min > 0.10 um and evaluate discrete mass conservation across 100% of executed steps (zero skips, zero post-breakup clamped samples in dry or RH=50% time courses); max mass error across every executed step is 2.42e-16."
+    },
+    {
+      "id": "B2",
+      "summary": "Extruded h(x) profile is a vertical lipid streak (not horizontal), vertical-chord pupil weights are column-midpoint chord lengths rather than exact pixel-circle areas, Fig 2B called Strehl p=1.50 second-order, and MTF accuracy near isolated OTF near-nulls was unstated.",
+      "resolution": "Corrected streak orientation throughout SPEC.md, p11_sandbox_worker.py, paper.typ, and stage_p11.py to 'vertical lipid-defect streak (varying along horizontal x)', accurately described pupil masking as column-midpoint vertical-chord weighting, corrected Fig 2B caption to state O(h^2) for PDE h_min/t_TBUT and p = 1.50 for column-midpoint Fourier Strehl, and disclosed relative MTF sensitivity near isolated OTF near-nulls (~3e-4 absolute error)."
+    },
+    {
+      "id": "B3",
+      "summary": "Conclusions conflated 1.65 s half-Strehl (~26% TBUT) with 5.0 s +0.315 D curvature (~78% TBUT) and overstated same-state Lean Marechal inequality and clinical interventions.",
+      "resolution": "Explicitly separated half-Strehl collapse at 1.65 s (25.7% of TBUT, fitted OPD curvature +0.094 to +0.125 D) from late pre-breakup 5.0 s degradation (77.6% of TBUT, h_min = 1.19 um, 19.8x anisotropy, +0.315 D fitted OPD curvature); qualified pre_breakup_optical_collapse_criterion strictly as a same-state Marechal small-phase inequality and reframed clinical implications strictly as testable mechanistic hypotheses."
+    },
+    {
+      "id": "B4",
+      "summary": "Solver only covered 6 of 12 (w_d, RH) pairs specified in SPEC.md and public staging omitted/unhashed code scripts and did not bind review receipt to project and current receipt digest.",
+      "resolution": "Added full 4x3 = 12-pair (w_d in {0.035, 0.15, 0.35, 0.60} mm x RH in {0.20, 0.50, 0.75}) matrix enforced in checks.json (20/20 passed); updated stage_p11.py to stage and SHA-256 hash formalgen_p11.py, p11_sandbox_worker.py, run_p11_study.py, verify_p11_open.sh, and adversarial_review_receipt.json inside evidence/receipt.json while enforcing project=='P11' and exact workspace receipt_sha256 binding."
+    }
+  ],
+  "advisories_closed": [
+    "A1: Confirmed PDE capillary damping sign and narrow-defect shielding robustness (16.65 s at N=256 vs 16.65 s at N=1024).",
+    "A2: Reconciled static closed [0.05, 0.90] vs dynamic open (0.05, 0.95) RH domains cleanly and disclosed non-invariance of the linearized dynamic box as t -> infinity (e.g., corner exits at 19.62 s).",
+    "A3: Defined C_eq explicitly as least-squares fitted 1D quadratic OPD curvature 2*Cov(W, x^2)/Var(x^2) (not a clinical phoropter Rx) and qualified 0.056 cycles/cell as the sampled finite-difference maximum.",
+    "A4: Fixed Typst abstract punctuation typo and replayed verify_p11.sh on host with clean vendor/FormalGen at 84c9d2a5."
+  ],
+  "post_fix_replay": {
+    "command": "verify_p11.sh",
+    "exit_code": 0,
+    "checks_passed": "20/20",
+    "receipt_sha256": "9f7cf6294567dc4c05d984db96360d5ab16190763be10db2dc65e073710f66e5"
+  }
+}

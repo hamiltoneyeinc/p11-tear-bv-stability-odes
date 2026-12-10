@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "returncode": 0,
+  "banned_hits": [],
+  "audited_count": 12,
+  "axioms": {
+    "OptoFormalWave3.TearFilmWavefront.evap_rate_pos_and_antitone_rh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.flat_tbut_strict_mono_rh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.lipid_defect_breakup_acceleration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.capillary_dimple_ode_exact_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.capillary_shielding_strict_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.capillary_quartic_width_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.opd_linear_thickness_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.marechal_strehl_collapse_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave3.TearFilmWavefront.pre_breakup_optical_collapse_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P11.p11_fg_static_bridge_tbut_and_opd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P11.p11_fg_static_bridge_dry_air_penalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P11.p11_fg_dyn_bridge_capillary_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "stderr": ""
+}

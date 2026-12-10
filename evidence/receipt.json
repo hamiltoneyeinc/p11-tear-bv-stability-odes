@@ -1,0 +1,42 @@
+{
+  "all_passed": true,
+  "checks_passed": "20/20",
+  "custom_lean_theorems": 12,
+  "files_sha256": {
+    "evidence/checks.json": "24f6209565a3b6cd8b4b304dd9899e0bb069588aec5af5d4f31f7624f1d1515b",
+    "evidence/expected.json": "2ffedc8902ffb79da1e209d504daf3050e010a0ac657ff1dd47192c0b11ed4ec",
+    "evidence/results.json": "7f4cf1fa1b9d5b2b931226a33d19b787813b796eb83fc4fe1f19a32c55a9acde",
+    "lean/FormalGenP11DynCertificate.lean": "5042806a2e501a510b9bf15a0d9bb2db859e4987c4130e3ec3b3a4cb0a989bbb",
+    "lean/FormalGenP11StaticCertificate.lean": "105494b22009902c7a53baac9f46c7c0b0b43a947ef13ad5a42af1f90d109af3",
+    "lean/OptoFormalWave3/TearFilmWavefront.lean": "e11ef429cea1ef6cad6755ab7a2e29dae5c08c101793f04657892b33b2db9b8b",
+    "lean/Projects/P11.lean": "9d56545927f2b682e7aa1c0d8d8f602a8f5b99b6552a1225f3c9bc54734dca5e",
+    "lean/Projects/P11Audit.lean": "3243a00c492c7035c4643de478f8306c82fab491217cb6cf196d61daa4a5f09d",
+    "lean/Projects/P11DynCert.lean": "f96b57803b4ae943434c609494a52804c1950e42b94cd55a9d2450ab715a9a29",
+    "lean/Projects/P11StaticCert.lean": "11e57ea54d947dac59331c49f2c4d3f785a3cba10eb0603a12e94abc4a467bcc",
+    "paper/fig1_p11_capillary_shielding_and_profiles.png": "95527e2cf30b0b8d09aae088ca4d7554db895726457bdb259e0bd2c737116dd5",
+    "paper/fig2_p11_prebreakup_optics_and_gci.png": "05e65c983a5051633066ed3750929ce6e6e35e9ec31e0b7d1e68802bbaa2058f",
+    "paper/paper.pdf": "ab9fa60e10ad614e402cf3d5143c406d47592a9a1c077215552010494c316c1b",
+    "paper/paper.typ": "634f50a59bb4f202a9357c3cb77bd9cad8a35f4d31b4cb4ac4a7b49b67216ebd",
+    "review/adversarial_review_receipt.json": "13ecfbb97705b3d1468a930bfb3aa451edb6841daa9ab7813e7d80d37a2f65d4",
+    "sim/formalgen_p11.py": "a3e5b6fe192a87e892e941d82e1fb88c37be6a4bb5704574c71642f63c5fc593",
+    "sim/p11_sandbox_worker.py": "6acb2f07785c3dbb8da7cf88eb7a4f064cf8616e96edb5e2525e23a583842c0b",
+    "sim/run_p11_study.py": "5ed11985e1b282270d196028082fb5388709cb5598d60a3cb3c01518bdc6830a",
+    "sim/verify_p11_open.sh": "2769d27887706b2b4b88b4d9317d70d066fe10456266e0ae39aa7060d179a46f"
+  },
+  "formalgen_dyn": {
+    "accepted": true,
+    "audited": 100,
+    "theorems": 55
+  },
+  "formalgen_static": {
+    "accepted": true,
+    "audited": 55,
+    "theorems": 29
+  },
+  "lane": "Lane A Open Authority",
+  "project": "p11-tear-bv-stability-odes",
+  "receipt_sha256": "a02531609728555cf1f9ccfc2174f0600ad79d6937bd05c013f56e0ac4e20b65",
+  "vendor_clean": true,
+  "vendor_commit": "84c9d2a565a9c4be022d13d3ca33522b044030e4",
+  "workspace_receipt_sha256": "9f7cf6294567dc4c05d984db96360d5ab16190763be10db2dc65e073710f66e5"
+}

@@ -1,0 +1,15 @@
+import OptoFormalWave3.TearFilmWavefront
+import Projects.P11
+
+#print axioms OptoFormalWave3.TearFilmWavefront.evap_rate_pos_and_antitone_rh
+#print axioms OptoFormalWave3.TearFilmWavefront.flat_tbut_strict_mono_rh
+#print axioms OptoFormalWave3.TearFilmWavefront.lipid_defect_breakup_acceleration
+#print axioms OptoFormalWave3.TearFilmWavefront.capillary_dimple_ode_exact_solution
+#print axioms OptoFormalWave3.TearFilmWavefront.capillary_shielding_strict_bound
+#print axioms OptoFormalWave3.TearFilmWavefront.capillary_quartic_width_scaling
+#print axioms OptoFormalWave3.TearFilmWavefront.opd_linear_thickness_scaling
+#print axioms OptoFormalWave3.TearFilmWavefront.marechal_strehl_collapse_iff
+#print axioms OptoFormalWave3.TearFilmWavefront.pre_breakup_optical_collapse_criterion
+#print axioms Projects.P11.p11_fg_static_bridge_tbut_and_opd
+#print axioms Projects.P11.p11_fg_static_bridge_dry_air_penalty
+#print axioms Projects.P11.p11_fg_dyn_bridge_capillary_equilibrium

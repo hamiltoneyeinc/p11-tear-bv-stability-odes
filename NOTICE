@@ -1,0 +1,3 @@
+This project uses unmodified upstream FormalGen (https://github.com/lamm-mit/FormalGen,
+commit 84c9d2a565a9c4be022d13d3ca33522b044030e4) licensed under the Apache License, Version 2.0,
+by Lee Marom and Markus J. Buehler (MIT).
