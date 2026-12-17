@@ -49,7 +49,7 @@ lake build OptoFormalWave3.TearFilmWavefront Projects.P11 Projects.P11Audit
 python3 sim/formalgen_p11.py
 # Study driver (requires unbundled sandbox runner and standalone driver_summary.json files; parsed summaries are archived in evidence/results.json under formalgen_static/formalgen_dyn):
 python3 sim/run_p11_study.py
-# Historical full-replay entry point recorded in evidence/receipt.json is the unbundled verify_p11.sh.
+# Historical full-replay entry point recorded in review/adversarial_review_receipt.json is the unbundled verify_p11.sh (while evidence/receipt.json records sim/verify_p11_open.sh).
 ```
 
 *(Note on byte-for-byte regeneration and historical receipts: Using a different `matplotlib` version updates the PDF producer metadata inside `paper/figures/*.pdf` and changes the SHA-256 digests of regenerated PDFs relative to `SHA256SUMS`, even when plotted geometry matches. In `v1.1.0`, the two v1.0.0 raster PNGs `paper/fig1_p11_capillary_shielding_and_profiles.png` and `paper/fig2_p11_prebreakup_optics_and_gci.png` are replaced by four pure vector `paper/figures/*.pdf` files and remain preserved verbatim in Git tag `v1.0.0` and Zenodo `v1.0.0` `10.5281/zenodo.25059343`. The preserved `evidence/receipt.json` and v1.0.0 `SHA256SUMS` record different digests for `paper/paper.pdf` (`ab9fa60e...` vs `d54861f2...`), `paper/paper.typ` (`634f50a5...` vs `f0308e55...`), and `evidence/results.json` (`7f4cf1fa...` vs `02cdcb96...`), so `sim/verify_p11_open.sh` stops at `evidence/results.json` against those historical digests.)*
