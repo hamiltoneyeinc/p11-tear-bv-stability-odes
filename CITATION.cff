@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "If you cite this work, please cite the Inter-Blink Tear Film Breakup and Wavefront-Collapse Law paper and reproducible FormalGen/Lean/JAX kit."
+message: "If you cite this work, please cite the Capillary Shielding and Optical Degradation Before a Model Tear-Film Breakup Threshold preprint and reproducible FormalGen/Lean/JAX kit."
 title: "Capillary Shielding and Optical Degradation Before a Model Tear-Film Breakup Threshold"
 authors:
   - family-names: Hamilton
     given-names: Christopher
+    orcid: "https://orcid.org/0009-0007-5367-8615"
     email: christopherhamiltonresearch@gmail.com
-version: 1.0.0
-date-released: 2026-12-09
+version: 1.1.0
+date-released: 2026-12-17
+doi: 10.5281/zenodo.25334310
+repository-code: "https://github.com/hamiltoneyeinc/p11-tear-bv-stability-odes"
 license: Apache-2.0

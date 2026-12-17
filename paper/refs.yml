@@ -1,0 +1,225 @@
+braun2012:
+  type: article
+  author:
+    - "Braun, R. J."
+  title: "Dynamics of the tear film"
+  parent:
+    type: periodical
+    title: "Annual Review of Fluid Mechanics"
+    volume: 44
+  date: 2012
+  page-range: 267-297
+  serial-number:
+    doi: "10.1146/annurev-fluid-120710-101042"
+
+braun2015:
+  type: article
+  author:
+    - "Braun, R. J."
+    - "King-Smith, P. E."
+    - "Begley, C. G."
+    - "Li, L."
+    - "Gewecke, N. R."
+  title: "Dynamics and function of the tear film in relation to the blink cycle"
+  parent:
+    type: periodical
+    title: "Progress in Retinal and Eye Research"
+    volume: 45
+  date: 2015
+  page-range: 132-164
+  serial-number:
+    doi: "10.1016/j.preteyeres.2014.11.001"
+    pmid: "25479602"
+
+celik2008:
+  type: article
+  author:
+    - "Celik, Ismail B."
+    - "Ghia, Urmila"
+    - "Roache, Patrick J."
+    - "Freitas, Christopher J."
+    - "Coleman, Hugh W."
+    - "Raad, Peter E."
+  title: "Procedure for estimation and reporting of uncertainty due to discretization in CFD applications"
+  parent:
+    type: periodical
+    title: "Journal of Fluids Engineering"
+    volume: 130
+    issue: 7
+  date: 2008
+  page-range: "078001"
+  serial-number:
+    doi: "10.1115/1.2960953"
+
+goodman2005:
+  type: book
+  author:
+    - "Goodman, J. W."
+  title: "Introduction to Fourier Optics"
+  edition: 3
+  publisher: "Roberts & Company Publishers"
+  date: 2005
+
+kingsmith2008:
+  type: article
+  author:
+    - "King-Smith, P. E."
+    - "Nichols, J. J."
+    - "Nichols, K. K."
+    - "Fink, B. A."
+    - "Braun, R. J."
+  title: "Contributions of evaporation and other mechanisms to tear film thinning and break-up"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 85
+    issue: 8
+  date: 2008
+  page-range: 623-630
+  serial-number:
+    doi: "10.1097/OPX.0b013e318181ae60"
+    pmid: "18677230"
+
+kingsmith2013:
+  type: article
+  author:
+    - "King-Smith, P. E."
+    - "Reuter, K. S."
+    - "Braun, R. J."
+    - "Nichols, J. J."
+    - "Nichols, K. K."
+  title: "Tear film breakup and structure studied by simultaneous video recording of fluorescence and tear film lipid layer images"
+  parent:
+    type: periodical
+    title: "Investigative Ophthalmology & Visual Science"
+    volume: 54
+    issue: 7
+  date: 2013
+  page-range: 4900-4909
+  serial-number:
+    doi: "10.1167/iovs.13-11878"
+    pmid: "23766476"
+    pmcid: "PMC3720150"
+
+kingsmith2018:
+  type: article
+  author:
+    - "King-Smith, P. E."
+    - "Begley, C. G."
+    - "Braun, R. J."
+  title: "Mechanisms, imaging and structure of tear film breakup"
+  parent:
+    type: periodical
+    title: "The Ocular Surface"
+    volume: 16
+    issue: 1
+  date: 2018
+  page-range: 4-30
+  serial-number:
+    doi: "10.1016/j.jtos.2017.09.007"
+    pmid: "28935579"
+    pmcid: "PMC5756679"
+
+koh2002:
+  type: article
+  author:
+    - "Koh, S."
+    - "Maeda, N."
+    - "Kuroda, T."
+    - "Hori, Y."
+    - "Watanabe, H."
+    - "Fujikado, T."
+    - "Tano, Y."
+    - "Hirohara, Y."
+    - "Mihashi, T."
+  title: "Effect of tear film break-up on higher-order aberrations measured with wavefront sensor"
+  parent:
+    type: periodical
+    title: "American Journal of Ophthalmology"
+    volume: 134
+    issue: 1
+  date: 2002
+  page-range: 115-117
+  serial-number:
+    doi: "10.1016/S0002-9394(02)01430-7"
+    pmid: "12095817"
+
+mahajan1983:
+  type: article
+  author:
+    - "Mahajan, V. N."
+  title: "Strehl ratio for primary aberrations in terms of their aberration variance"
+  parent:
+    type: periodical
+    title: "Journal of the Optical Society of America"
+    volume: 73
+    issue: 6
+  date: 1983
+  page-range: 860-861
+  serial-number:
+    doi: "10.1364/JOSA.73.000860"
+
+marom2026:
+  type: misc
+  author:
+    - "Marom, Lee"
+    - "Buehler, Markus J."
+  title: "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design"
+  publisher: "arXiv:2611.41809, posted November 30, 2026"
+  date: 2026
+  url: "https://arxiv.org/abs/2611.41809"
+  note: "Code: https://github.com/lamm-mit/FormalGen (Apache-2.0)"
+
+montesmico2005:
+  type: article
+  author:
+    - "Montés-Micó, R."
+    - "Alió, J. L."
+    - "Charman, W. N."
+  title: "Dynamic changes in the tear film in dry eyes"
+  parent:
+    type: periodical
+    title: "Investigative Ophthalmology & Visual Science"
+    volume: 46
+    issue: 5
+  date: 2005
+  page-range: 1615-1619
+  serial-number:
+    doi: "10.1167/iovs.05-0017"
+    pmid: "15851559"
+
+nichols2005:
+  type: article
+  author:
+    - "Nichols, J. J."
+    - "Mitchell, G. L."
+    - "King-Smith, P. E."
+  title: "Thinning rate of the precorneal and prelens tear films"
+  parent:
+    type: periodical
+    title: "Investigative Ophthalmology & Visual Science"
+    volume: 46
+    issue: 7
+  date: 2005
+  page-range: 2353-2361
+  serial-number:
+    doi: "10.1167/iovs.05-0094"
+    pmid: "15980222"
+
+peng2014:
+  type: article
+  author:
+    - "Peng, C.-C."
+    - "Cerretani, C."
+    - "Braun, R. J."
+    - "Radke, C. J."
+  title: "Evaporation-driven instability of the precorneal tear film"
+  parent:
+    type: periodical
+    title: "Advances in Colloid and Interface Science"
+    volume: 206
+  date: 2014
+  page-range: 250-264
+  serial-number:
+    doi: "10.1016/j.cis.2013.06.001"
+    pmid: "23842140"
