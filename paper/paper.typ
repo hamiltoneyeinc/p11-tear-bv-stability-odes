@@ -317,7 +317,7 @@ where $sigma$ is surface tension, $mu$ is viscosity, $w$ is a nominal width, and
     [`marechal_strehl_collapse_iff`],
     [For $s >= 0$, $lambda > 0$, and $0 < S_"crit" <= 1$, $S_"Mar" (s) <= S_"crit"$ if and only if $lambda / (2 pi) sqrt(-ln S_"crit") <= s$.],
     [`pre_breakup_optical_collapse_criterion`],
-    [If $n_"tear" > 1$, $h_"crit" < h_"min"$, and the RMS thickness variation $sigma_h$ is at least $lambda / (2 pi (n_"tear" - 1)) sqrt(-ln S_"crit")$, then $S_"Mar" <= S_"crit"$ and $h_"crit" < h_"min"$ hold in that same state.],
+    [For $n_"tear" > 1$, $lambda > 0$, $0 < S_"crit" <= 1$, and $sigma_h >= 0$, if $h_"crit" < h_"min"$ and the RMS thickness variation $sigma_h$ is at least $lambda / (2 pi (n_"tear" - 1)) sqrt(-ln S_"crit")$, then $S_"Mar" <= S_"crit"$ and $h_"crit" < h_"min"$ hold in that same state.],
     midrule,
     [`p11_fg_static_bridge_tbut_and_opd`],
     [On the static box, the emitted $J$, $W$, and $t_"flat"$ equal the library formulas, $t_"flat" >= 1.5$ s, and $W \/ lambda <= 1.4$.],
@@ -366,7 +366,7 @@ Trigonometric interpolation maps the film to 256 pupil columns. The film is unif
 
 $ U(x_i, y_j) = A_(j i) exp((2 pi i) / lambda W(x_i, t)), quad W = (n_"tear" - 1)(h - macron(h)), $
 
-with $lambda = 555$ nm and $macron(h)$ the mean over the pupil. The weight $A_(j i)$ is the fraction of the cell height inside the circular pupil at the column midpoint. Zero padding to 1024×1024 samples and a fast Fourier transform give the point-spread function. The Strehl ratio is the highest intensity at fixed focus divided by that of the same pupil without aberration. We also report the modulation transfer function (MTF) at 15 cycles per degree (cpd) across the streak (horizontal) and along it (vertical).
+with $lambda = 555$ nm and $macron(h)$ the mean over the pupil. The weight $A_(j i)$ is the fraction of the cell height inside the circular pupil at the column midpoint. Zero padding to 1024×1024 samples and a fast Fourier transform give the point-spread function. The Strehl ratio is the highest intensity at fixed focus divided by that of the same pupil without aberration. We also report the modulation transfer function (MTF) at 15 cycles per degree (cpd) across the streak (horizontal) and along it (vertical). The worker computes each 1D MTF by taking the magnitude of the normalized optical transfer function (OTF) on the discrete frequency grid first and then linearly interpolating those magnitudes to 15 cpd. Near a sign change of the OTF, that order of operations matters: at 4.0 s on the 256-column pupil, the adjacent normalized horizontal OTF samples are approximately +0.000470 and −0.009375, so interpolating magnitudes yields 0.005164 (giving the 164.6× ratio), whereas taking the magnitude after linear interpolation would yield 0.004720.
 
 The fitted path curvature is the weighted least-squares value
 
@@ -387,9 +387,9 @@ Snapshots are taken every 0.5 s at 20% RH and every 1.0 s at 50% RH. Linear inte
     toprule,
     table.header([*Check*], [*Result*], [*Gate*]),
     midrule,
-    [Relative error of mean thickness against the evaporated volume], [approximately #sci(R(data, "mass_err_max"))], [under #pow10(limits.pde_mass_conservation_max_err.max_err)],
-    [No surface tension, against exact thinning at 5.0 s], [approximately #sci(R(data, "zero_sigma_err"))], [under #pow10(limits.pde_zero_sigma_ablation_max_err.max_err)],
-    [Relative Parseval error of the transform], [approximately #sci(R(data, "parseval_max"))], [under #pow10(limits.parseval_max_rel_err.max_err)],
+    [Relative error of mean thickness against evaporated volume (normalized by $h_0$)], [approximately #sci(R(data, "mass_err_max"))], [at most #pow10(limits.pde_mass_conservation_max_err.max_err)],
+    [No surface tension, max cell error against exact thinning at 5.0 s (normalized by $h_0$)], [approximately #sci(R(data, "zero_sigma_err"))], [at most #pow10(limits.pde_zero_sigma_ablation_max_err.max_err)],
+    [Relative Parseval error of the transform], [approximately #sci(R(data, "parseval_max"))], [at most #pow10(limits.parseval_max_rel_err.max_err)],
     [Largest sampled phase slope (cycles per pupil cell)], [approximately #R(data, "nyquist_max")], [under #fixed(limits.wave_optics_nyquist_safe.max_cycles_per_cell, 2)],
     [Strehl gain when the tear phase is removed at 4.0 s], [#R(data, "tear_disable_ratio") times], [at least #fixed(limits.wave_optics_tear_phase_disable_ratio.min_ratio, 1) times],
     bottomrule,
@@ -575,7 +575,7 @@ The simulations motivate two questions for patient studies. First, do narrow eva
 
 *Availability.* Proofs, axiom audits, simulation code, and receipts are distributed under Apache-2.0 at #link(repo) (Zenodo DOI #doi_link("10.5281/zenodo.25334310")\; concept DOI #doi_link("10.5281/zenodo.25059342")). FormalGen is at #link("https://github.com/lamm-mit/FormalGen"). The file `evidence/results.json` contains the simulation output at full precision, including the twelve pairs, both time courses, and three film profiles.
 
-*Missing build inputs.* The public tree does not contain everything needed to rebuild the proofs or replay the full study. Rebuilding the proofs also requires a Lean project with Mathlib and FormalGen's `Static` and `Dyn` modules. Regenerating the artifacts requires the helper module `fgo.verify`. The full replay also requires the sandbox runner, the two FormalGen driver summaries, and the script `verify_p11.sh` named in the review record. The files `sim/formalgen_p11.py` and `sim/run_p11_study.py` contain a placeholder for the workspace path. The simulation worker, `sim/p11_sandbox_worker.py`, runs on its own with JAX when it is given an output path. The axiom printouts of the two FormalGen artifacts are not included. The file `evidence/lean_audit.json` covers the #R(data, "custom_lean_count") companion theorems.
+*Missing build inputs.* The public tree does not contain everything needed to rebuild the proofs or replay the full study. Rebuilding the proofs also requires a Lean project with Mathlib and FormalGen's `Static` and `Dyn` modules. Regenerating the FormalGen proof artifacts (`sim/formalgen_p11.py`) requires the helper module `fgo.verify`. Replaying `sim/run_p11_study.py` requires the sandbox runner and the two standalone `driver_summary.json` files (though their parsed contents are already archived inside `evidence/results.json` under `formalgen_static` and `formalgen_dyn`, which suffice to re-evaluate the 20 driver checks), while the historical end-to-end replay uses the unbundled script `verify_p11.sh` named in the review record. The files `sim/formalgen_p11.py` and `sim/run_p11_study.py` contain a placeholder for the workspace path. The simulation worker, `sim/p11_sandbox_worker.py`, runs on its own with JAX when it is given an output path. The axiom printouts of the two FormalGen artifacts are not included. The file `evidence/lean_audit.json` covers the #R(data, "custom_lean_count") companion theorems.
 
 *Reproduction.* The figures (Python 3 with `numpy`, `matplotlib`, and the Liberation Sans font) and this document (Typst 0.15.1) can be regenerated from the repository root:
 

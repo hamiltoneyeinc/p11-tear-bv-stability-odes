@@ -1,12 +1,12 @@
 # Capillary Shielding and Optical Degradation Before a Model Tear-Film Breakup Threshold
 
-> **Status: Preprint — not yet peer reviewed.** All formal Lean 4 theorems verify mathematical properties of the stated reduced models (`[propext, Classical.choice, Quot.sound]` only); numerical thin-film and diffraction outputs are idealized model outputs and are not clinical diagnostic devices or treatment directives.
+> **Status: Preprint — not yet peer reviewed.** All formal Lean 4 theorems verify mathematical properties of the stated reduced models (`[propext, Classical.choice, Quot.sound]` only); numerical thin-film and diffraction outputs are idealized model outputs with no regulatory clearance and are not clinical diagnostic devices or treatment directives.
 
 **Author:** Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615); `christopherhamiltonresearch@gmail.com`)
 
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Figure script](paper/make_figures.py) · [Results](evidence/results.json) · [Checks](evidence/checks.json) · [Expected gates](evidence/expected.json) · [Historical receipt](evidence/receipt.json) · [Lean audit](evidence/lean_audit.json) · [Lean proofs](lean/) · [License](LICENSE)
 
-- **Preprint PDF (11 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `0b5d5ec4f2bcdbc9d064b037437710b8144aea8d1567f63135ff969eb647e716`)
+- **Preprint PDF (11 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `1b9c2ee4cf43341a1f30b99345c55ab3f5752d04a5b065bd05796f979f0ece3d`)
 - **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25334310`](https://doi.org/10.5281/zenodo.25334310) (evergreen concept DOI: [`10.5281/zenodo.25059342`](https://doi.org/10.5281/zenodo.25059342); historical `v1.0.0`: [`10.5281/zenodo.25059343`](https://doi.org/10.5281/zenodo.25059343))
 
 ## Abstract
@@ -22,7 +22,7 @@ Fluorescein tear breakup time (TBUT) measures tear-film instability and not reti
 - **Independent Float64 JAX 1D Lubrication PDE & 2D Scalar Diffraction (`bwrap` sandbox, 20/20 recorded checks passed):**
   - **Checks & grid refinement (`64 -> 128 -> 256` film cells with `dt = 0.10 -> 0.05 -> 0.025 s`; `128 -> 256 -> 512` pupil columns at `2.0 s`):** Mean-thickness mass error approximately `2.42e-16` (gate `1e-12`), zero-surface-tension check approximately `5.93e-15`, Parseval error approximately `4.25e-16`, max phase slope approximately `0.056 cycles/cell` (gate `0.50`), phase-removal Strehl gain `4.26x` at `4.0 s`. Film joint refinement gives `p = 2.003` (fine GCI `0.038%`) for `h_min(5 s)` and `p = 2.006` (`0.021%`) for threshold time; diffraction refinement at `2.0 s` gives `p = 1.50` (`0.0025%`) for Strehl and `p = 0.61` (`0.238%`) for across-streak MTF(15 cpd).
   - **Capillary shielding (`20% RH` width sweep + 12-pair `(w_d, RH)` matrix):** At `20% RH`, `0.035 mm` persists `16.65 s` (`2.61x` flat-film `6.38 s`, 256 cells) while `0.60 mm` reaches `0.50 um` at `6.28 s` (`1.004x`, 128 cells). At `0.035 mm` and `75% RH`, the run ends at `55 s` without reaching `0.50 um` (`> 55.00 s`, ratio `> 2.695`). The stored `0.035 mm` trough at `4.0 s` (`0.286 um`) is about `245x` deeper than the single-rate reduced ceiling (`0.0012 um`) due largely to slowly decaying long periodic waves.
-  - **Pre-breakup optical degradation (`0.35 mm` extruded vertical streak, `4.0 mm` pupil, `555 nm`):** Computed Strehl drops below `0.50` at interpolated `1.65 s` (`25.7%` of `6.44 s`, between `1.5` and `2.0 s` snapshots) at `20% RH` and `2.66 s` (`25.5%` of `10.45 s`, between `2.0` and `3.0 s` 1-s snapshots) at `50% RH`. At `20% RH` and `4.0 s`, Maréchal (`0.020`) underestimates computed Strehl (`0.235`) by `11.7x`, and across-streak MTF sits near a null (`~0.00516`), making the `164.6x` ratio sensitive to discretization error (`~133–216`). At `5.0 s` (`77.6%` of threshold, `h_min = 1.19 um`), MTF(15 cpd) is `0.043` across vs `0.850` along (`19.8x`) with `+0.31 D` fitted OPD curvature.
+  - **Pre-breakup optical degradation (`0.35 mm` extruded vertical streak, `4.0 mm` pupil, `555 nm`):** Computed Strehl drops below `0.50` at interpolated `1.65 s` (`25.7%` of `6.44 s`, between `1.5` and `2.0 s` snapshots) at `20% RH` and `2.66 s` (`25.5%` of `10.45 s`, between `2.0` and `3.0 s` 1-s snapshots) at `50% RH`. At `20% RH` and `4.0 s`, Maréchal (`0.020`) underestimates computed Strehl (`0.235`) by `11.7x`, and across-streak MTF sits near an OTF sign change (`~0.00516` by interpolating `|OTF|` magnitudes vs `0.00472` if taking magnitude after linear interpolation), so assuming the absolute pupil-grid error estimated at `2.0 s` gives a conditional sensitivity band of `~133–216` around the `164.6x` ratio. At `5.0 s` (`77.6%` of threshold, `h_min = 1.19 um`), MTF(15 cpd) is `0.043` across vs `0.850` along (`19.8x`) with `+0.31 D` fitted OPD curvature.
 
 ## Verify Released Artifacts & Reproduce Figures/Paper (Offline)
 To verify the integrity of the downloaded release files without rebuilding:
@@ -45,8 +45,11 @@ External-environment proof & solver replay commands (not self-contained in this 
 python3 sim/p11_sandbox_worker.py /tmp/p11_raw.json
 # Inside an external Lean 4.12.0 + Mathlib + FormalGen (Static & Dyn) project:
 lake build OptoFormalWave3.TearFilmWavefront Projects.P11 Projects.P11Audit
-# Historical replay driver (requires unbundled fgo.verify, sandbox runner, driver summaries, and verify_p11.sh):
+# FormalGen proof generation (requires unbundled fgo.verify):
+python3 sim/formalgen_p11.py
+# Study driver (requires unbundled sandbox runner and standalone driver_summary.json files; parsed summaries are archived in evidence/results.json under formalgen_static/formalgen_dyn):
 python3 sim/run_p11_study.py
+# Historical full-replay entry point recorded in evidence/receipt.json is the unbundled verify_p11.sh.
 ```
 
 *(Note on byte-for-byte regeneration and historical receipts: Using a different `matplotlib` version updates the PDF producer metadata inside `paper/figures/*.pdf` and changes the SHA-256 digests of regenerated PDFs relative to `SHA256SUMS`, even when plotted geometry matches. In `v1.1.0`, the two v1.0.0 raster PNGs `paper/fig1_p11_capillary_shielding_and_profiles.png` and `paper/fig2_p11_prebreakup_optics_and_gci.png` are replaced by four pure vector `paper/figures/*.pdf` files and remain preserved verbatim in Git tag `v1.0.0` and Zenodo `v1.0.0` `10.5281/zenodo.25059343`. The preserved `evidence/receipt.json` and v1.0.0 `SHA256SUMS` record different digests for `paper/paper.pdf` (`ab9fa60e...` vs `d54861f2...`), `paper/paper.typ` (`634f50a5...` vs `f0308e55...`), and `evidence/results.json` (`7f4cf1fa...` vs `02cdcb96...`), so `sim/verify_p11_open.sh` stops at `evidence/results.json` against those historical digests.)*
